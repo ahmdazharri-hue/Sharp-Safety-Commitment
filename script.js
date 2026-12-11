@@ -5,19 +5,20 @@ const DESIGN_W = 2048;
 const DESIGN_H = 2048;
 
 // Pusat dan radius diukur dari lingkaran hijau pada PNG original.
-const PHOTO = Object.freeze({ x: 1023.5, y: 936.6, radius: 556.5 });
+const PHOTO = Object.freeze({ x: 1023.5, y: 940.0, radius: 556.0 });
 
 // Area teks berada di ruang antara garis putus-putus pertama dan kedua.
 const COMMITMENT = Object.freeze({
-  left:  { x: 28, y: 790, width: 382, height: 128 },
-  right: { x: 1638, y: 790, width: 382, height: 128 }
+  // Area bagian dalam kotak komitmen pada template terbaru.
+  left:  { x: 62, y: 690, width: 334, height: 570 },
+  right: { x: 1652, y: 690, width: 334, height: 570 }
 });
 
 // Kotak putih tanda tangan pada artwork original.
 const SIGNATURE_BOX = Object.freeze({
   x: 718, y: 1520, width: 612, height: 228,
-  nameY: 1574,
-  signature: { x: 760, y: 1630, width: 528, height: 92 }
+  nameY: 1580,
+  signature: { x: 770, y: 1635, width: 508, height: 88 }
 });
 
 const photoInput = document.getElementById('photoInput');
@@ -157,14 +158,19 @@ function drawCommitment(ctx, value, side) {
   const text = value.trim();
   if (!text) return;
   const area = COMMITMENT[side];
-  let fontSize = 38;
+  let fontSize = 42;
   let lines = [];
+  const maxWidth = area.width - 28;
+  const maxHeight = area.height - 34;
 
-  // Font diperkecil sampai kalimat muat di ruang tanpa menghapus garis artwork.
-  for (; fontSize >= 20; fontSize -= 1) {
+  // Otomatis menyesuaikan ukuran font terhadap lebar dan tinggi kotak.
+  for (; fontSize >= 18; fontSize -= 1) {
     ctx.font = `700 ${fontSize}px Arial, Helvetica, sans-serif`;
-    lines = wrapText(ctx, text, area.width - 18);
-    if (lines.length <= 3 && lines.every(line => ctx.measureText(line).width <= area.width - 18)) break;
+    lines = wrapText(ctx, text, maxWidth);
+    const lineHeight = fontSize * 1.2;
+    const fitsWidth = lines.every(line => ctx.measureText(line).width <= maxWidth);
+    const fitsHeight = lines.length * lineHeight <= maxHeight;
+    if (fitsWidth && fitsHeight) break;
   }
 
   ctx.save();
@@ -172,7 +178,7 @@ function drawCommitment(ctx, value, side) {
   ctx.fillStyle = '#111111';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const lineHeight = fontSize * 1.18;
+  const lineHeight = fontSize * 1.2;
   const blockHeight = lines.length * lineHeight;
   const firstY = area.y + (area.height - blockHeight) / 2 + lineHeight / 2;
   lines.forEach((line, index) => {
