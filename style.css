@@ -37,3 +37,11 @@ textarea{resize:vertical;min-height:76px;line-height:1.45}
 footer{margin:22px 0 0;text-align:center;color:#16804c;font-size:11px;font-weight:800;letter-spacing:1.2px}
 @media(max-width:820px){body{padding:20px 12px 28px}.workspace{grid-template-columns:1fr;gap:16px}.panel{padding:18px}.preview-section{padding:12px}.preview-frame{max-width:620px}}
 @media(max-width:420px){.hero{margin-bottom:17px}.eyebrow{font-size:10px}.hero>p:last-child{font-size:12px}.panel{padding:15px}.preview-heading h2{font-size:15px}}
+
+.photo-controls[hidden]{display:none}
+.zoom-row{display:flex;align-items:center;gap:10px}
+.zoom-row label{font-weight:700}
+.zoom-row output{margin-left:auto;font-size:12px;color:#4b5a70;font-weight:700}
+input[type=range]{display:block;width:100%;margin:8px 0 0;accent-color:#087b45}
+#previewCanvas.has-photo{touch-action:none;cursor:grab}
+#previewCanvas.dragging{cursor:grabbing}

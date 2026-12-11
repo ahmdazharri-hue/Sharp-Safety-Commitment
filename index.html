@@ -20,18 +20,27 @@
       <h2>Personalisasi Twibbon</h2>
       <label class="field">Foto pribadi
         <input id="photoInput" type="file" accept="image/*">
-        <span class="hint">Foto akan dipotong otomatis mengikuti lingkaran hijau.</span>
+        <span class="hint">Foto dipotong mengikuti lingkaran hijau. Geser foto langsung pada preview.</span>
       </label>
+      <div class="field photo-controls" id="photoControls" hidden>
+        <div class="zoom-row">
+          <label for="zoomInput">Zoom foto</label>
+          <output id="zoomValue" for="zoomInput">1×</output>
+          <button type="button" id="resetPhoto" class="text-button">Reset</button>
+        </div>
+        <input id="zoomInput" type="range" min="1" max="4" step="0.01" value="1">
+        <span class="hint">Seret foto pada preview untuk menggeser. Roda mouse atau cubit dua jari untuk zoom.</span>
+      </div>
       <label class="field">Nama lengkap
         <input id="nameInput" type="text" maxlength="42" placeholder="Masukkan nama lengkap" autocomplete="name">
       </label>
       <label class="field">Komitmen 1 · sisi kiri
-        <textarea id="commitment1" maxlength="90" rows="3" placeholder="Contoh: Saya selalu menggunakan APD sesuai standar."></textarea>
-        <span class="counter"><span id="count1">0</span>/90 karakter</span>
+        <textarea id="commitment1" maxlength="140" rows="3" placeholder="Contoh: Saya selalu menggunakan APD sesuai standar."></textarea>
+        <span class="counter"><span id="count1">0</span>/140 karakter</span>
       </label>
       <label class="field">Komitmen 2 · sisi kanan
-        <textarea id="commitment2" maxlength="90" rows="3" placeholder="Contoh: Saya melaporkan setiap potensi bahaya."></textarea>
-        <span class="counter"><span id="count2">0</span>/90 karakter</span>
+        <textarea id="commitment2" maxlength="140" rows="3" placeholder="Contoh: Saya melaporkan setiap potensi bahaya."></textarea>
+        <span class="counter"><span id="count2">0</span>/140 karakter</span>
       </label>
       <div class="field">
         <div class="signature-heading">
@@ -56,7 +65,7 @@
       <div class="preview-frame">
         <canvas id="previewCanvas" width="2048" height="2048" aria-label="Preview hasil twibbon"></canvas>
       </div>
-      <p class="preview-note">Preview mengikuti hasil file PNG yang diunduh.</p>
+      <p class="preview-note">Preview dan file PNG dirender dengan urutan layer yang sama.</p>
     </section>
   </div>
   <footer>SAFETY EVERYONE EVERYDAY · WORK SAFE. GO HOME SAFE.</footer>
